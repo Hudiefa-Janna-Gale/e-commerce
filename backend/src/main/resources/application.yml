@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nightfold-shop
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nightfold}
+    username: ${SPRING_DATASOURCE_USERNAME:nightfold}
+    password: ${SPRING_DATASOURCE_PASSWORD:nightfold}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+    open-in-view: false
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:ZmFrZS1zZWNyZXQta2V5LWZvci1uaWdodGZvbGQtc2hvcC1jaGFuZ2UtbWUtaW4tcHJvZHVjdGlvbg==}
+    expiration-ms: 86400000
+  admin:
+    email: ${APP_ADMIN_EMAIL:admin@nightfold.com}
+    password: ${APP_ADMIN_PASSWORD:admin123}
+    name: ${APP_ADMIN_NAME:Nightfold Admin}
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://localhost}
+
+logging:
+  level:
+    org.springframework.security: INFO

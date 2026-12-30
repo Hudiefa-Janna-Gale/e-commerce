@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nightfold-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nightfold}
+      POSTGRES_USER: ${POSTGRES_USER:-nightfold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nightfold}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Host 5433 → container 5432 (avoids clashing with a local Postgres on 5432)
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nightfold} -d ${POSTGRES_DB:-nightfold}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: nightfold-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-nightfold}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-nightfold}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-nightfold}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-ZmFrZS1zZWNyZXQta2V5LWZvci1uaWdodGZvbGQtc2hvcC1jaGFuZ2UtbWUtaW4tcHJvZHVjdGlvbg==}
+      APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL:-admin@nightfold.com}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-admin123}
+      APP_CORS_ORIGINS: ${APP_CORS_ORIGINS:-http://localhost,http://localhost:5173}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: nightfold-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:

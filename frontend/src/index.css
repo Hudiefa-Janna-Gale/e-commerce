@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-night-950 text-white/90 font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-white;
+  }
+
+  /* Minimal dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a34;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a44;
+  }
+}
+
+@layer components {
+  /* The single centered container used across the whole app */
+  .container-x {
+    @apply w-full max-w-container mx-auto px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           text-sm font-medium tracking-tight transition-all duration-300
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-500 text-night-950 hover:bg-gold-400
+           hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 text-white/90 hover:border-white/40
+           hover:bg-white/5 active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/10 bg-night-850/80 backdrop-blur-xl;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-night-900 px-4 py-3
+           text-sm text-white placeholder-white/30 outline-none
+           transition-colors focus:border-gold-500/60 focus:bg-night-850;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/40;
+  }
+
+  .chip {
+    @apply rounded-full border px-4 py-1.5 text-xs font-medium tracking-tight
+           transition-colors cursor-pointer;
+  }
+}
